@@ -2,116 +2,642 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3edc9;
-  color: #3d3025;
+  padding: 0;
 }
 
-.cave-page {
-  min-height: 100vh;
-  padding: 70px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+body {
+  background: #808080;
 }
+.music-link,
+.music-link:visited,
+.music-link:hover,
+.music-link:active {
+  color: #FFFFF0;
+  text-decoration: none;
+}
+.music-label {
+  color: inherit;
+}
+/* FOLDER OPENING */
 
-.folder {
+.folder-scene {
   position: relative;
   width: min(1100px, 90vw);
-  min-height: 650px;
-  background: #66503b;
-  border-radius: 22px;
-  padding: 55px;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-}
-
-.folder-tab {
-  position: absolute;
-  top: -35px;
-  left: 70px;
-  width: 220px;
-  height: 55px;
-  background: #806549;
-  border-radius: 15px 15px 0 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-weight: bold;
-  letter-spacing: 4px;
-  color: #f3edc9;
-}
-
-.folder-inside {
-  width: 100%;
-  min-height: 540px;
-  background: #e8dfb8;
-  border-radius: 8px;
-  padding: 50px;
-}
-
-.folder-inside h1 {
-  margin: 0;
-  font-size: 48px;
-}
-
-.folder-inside p {
-  font-size: 20px;
-}
-
-.music-paper {
-  position: relative;
-  width: 280px;
-  margin-top: 45px;
-  padding: 30px;
-  background: #f5edc9;
-  color: #493b2d;
-  box-shadow: 8px 10px 18px rgba(0, 0, 0, 0.22);
-  transform: rotate(-2deg);
-}
-
-.music-pin {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #8f2929;
-  color: #f5edc9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-}
-
-.music-paper h2 {
-  margin: 0 0 25px;
-  font-size: 28px;
-  letter-spacing: 2px;
-}
-
-.music-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.music-list div {
-  padding: 10px 0;
-  border-bottom: 1px solid #b9aa7b;
-  font-size: 18px;
-}
-.music-paper {
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.music-paper:hover {
-  transform: rotate(-1deg) translateY(-6px);
-  box-shadow: 12px 16px 22px rgba(0, 0, 0, 0.28);
+.folder-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.closed-folder {
+  position: relative;
+  z-index: 2;
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.open-folder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+
+  opacity: 0;
+  transform: scale(0.96);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.folder-scene.open .closed-folder {
+  opacity: 0;
+  transform: scale(1.02);
+}
+
+.folder-scene.open .open-folder {
+  opacity: 1;
+  transform: scale(1);
+}
+.cave-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #302827;
+}
+
+/* ========================================
+   MUSIC
+======================================== */
+
+.music-image {
+  position: absolute;
+  left: 13%;
+  top: 15%;
+  z-index: 3;
+
+  width: 320px;
+  height: auto;
+
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+
+  transform: rotate(-3deg);
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.25s ease;
+}
+
+.folder-scene.open .music-image {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.folder-scene.open .music-image:hover {
+  transform: rotate(1deg) translateY(-8px) scale(1.03);
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.3));
+}
+
+
+/* ========================================
+   MUSIC LABEL
+======================================== */
+
+.music-label {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+
+  display: flex;
+  align-items: center;
+
+  white-space: nowrap;
+
+  font-size: 24px;
+  font-weight: bold;
+
+  opacity: 0;
+
+  transform: translateX(-10px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.music-label::before {
+  content: "";
+
+  width: 80px;
+  height: 2px;
+
+  background: #FFFFF0;
+
+  margin-right: 12px;
+}
+
+.music-link:hover .music-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* ========================================
+   DRAWING
+======================================== */
+
+.drawing-image {
+  position: absolute;
+  z-index: 3;
+
+  width:250px;
+  height: auto;
+
+  left: 32%;
+  top: 20%;
+
+  transform: rotate(3deg);
+
+  cursor: pointer;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.25s ease;
+}
+
+.folder-scene.open .drawing-image {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.folder-scene.open .music-image:hover {
+  transform: rotate(-1deg) translateY(-8px) scale(1.03);
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.3));
+}
+/* ========================================
+   DRAWING LABEL
+======================================== */
+
+.drawing-label {
+  position: absolute;
+
+  left: calc(30% + 650px);
+  top: 20%;
+
+  display: flex;
+  align-items: center;
+
+  white-space: nowrap;
+
+  font-size: 24px;
+  font-weight: bold;
+
+  color: #FFFFF0;
+
+  opacity: 0;
+
+  transform: translateX(-10px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.drawing-label::before {
+  content: "";
+
+  width: 80px;
+  height: 2px;
+
+  background: #FFFFF0;
+
+  margin-right: 12px;
+}
+
+.drawing-image:hover + .drawing-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========================================
+   WORKOUT
+======================================== */
+
+.workout-link {
+  position: absolute;
+
+  left: 50%;
+  top: 20%;
+
+  z-index: 3;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.6s ease;
+}
+
+.workout-image {
+  display: block;
+
+  width: 320px;
+  height: auto;
+
+  transform: rotate(-2deg);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.folder-scene.open .workout-link {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.folder-scene.open .workout-image:hover {
+  transform: rotate(-1deg) translateY(-8px) scale(1.03);
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.3));
+}
+/* ========================================
+   WORKOUT
+======================================== */
+
+.workout-link {
+  position: absolute;
+
+  left: 45%;
+  top: 15%;
+
+  z-index: 3;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.6s ease;
+}
+
+.folder-scene.open .workout-link {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+/* ========================================
+   WORKOUT IMAGE
+======================================== */
+
+.workout-image {
+  display: block;
+
+  width: 320px;
+  height: auto;
+
+  transform: rotate(-2deg);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.folder-scene.open .workout-image:hover {
+  transform: rotate(-1deg) translateY(-8px) scale(1.03);
+
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.3));
+}
+
+
+/* ========================================
+   WORKOUT LABEL
+======================================== */
+
+.workout-label {
+  position: absolute;
+
+  left: 650px;
+  top: 50%;
+
+  display: flex;
+  align-items: center;
+
+  white-space: nowrap;
+
+  font-size: 24px;
+  font-weight: bold;
+
+  color: #FFFFF0;
+
+  opacity: 0;
+
+  transform: translateX(-10px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+
+/* ========================================
+   WORKOUT LABEL LINE
+======================================== */
+
+.workout-label::before {
+  content: "";
+
+  width: 80px;
+  height: 2px;
+
+  background: #FFFFF0;
+
+  margin-right: 12px;
+}
+
+
+/* ========================================
+   WORKOUT LABEL HOVER
+======================================== */
+
+.workout-link:hover .workout-label {
+  opacity: 1;
+
+  transform: translateX(0);
+}
+/* ========================================
+   CASH
+======================================== */
+
+.cash-link {
+  position: absolute;
+
+  left: 25%;
+  top: 55%;
+
+  z-index: 3;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.6s ease;
+}
+
+.folder-scene.open .cash-link {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+/* ========================================
+   CASH IMAGE
+======================================== */
+
+.cash-image {
+  display: block;
+
+  width: 250px;
+  height: auto;
+
+  transform: rotate(-2deg);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.folder-scene.open .cash-image:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.3));
+}
+/* ========================================
+   CASH LABEL
+======================================== */
+
+.cash-label {
+  position: absolute;
+
+  left: 900px;
+  top: 50%;
+
+  display: flex;
+  align-items: center;
+
+  white-space: nowrap;
+
+  font-size: 24px;
+  font-weight: bold;
+  color: #FFFFF0;
+
+  opacity: 0;
+
+  transform: translateX(-10px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.cash-label::before {
+  content: "";
+
+  width: 80px;
+  height: 2px;
+
+  background: #FFFFF0;
+
+  margin-right: 12px;
+}
+
+.cash-link:hover .cash-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* ========================================
+   FAITH
+======================================== */
+
+.faith-link {
+  position: absolute;
+  left: 10%;
+  top: 55%;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.folder-scene.open .faith-link {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+/* ========================================
+   FAITH IMAGE
+======================================== */
+
+.faith-image {
+  display: block;
+
+  width: 250px;
+  height: auto;
+
+  transform: rotate(-2deg);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.faith-image:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.03);
+
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.3));
+}
+/* ========================================
+   FAITH LABEL
+======================================== */
+
+.faith-label {
+  position: absolute;
+
+  left: 1000px;
+  top: 50%;
+
+  display: flex;
+  align-items: center;
+
+  white-space: nowrap;
+
+  font-size: 24px;
+  font-weight: bold;
+  color: #FFFFF0;
+
+  opacity: 0;
+
+  transform: translateX(-10px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.faith-label::before {
+  content: "";
+
+  width: 80px;
+  height: 2px;
+
+  background: #FFFFF0;
+
+  margin-right: 12px;
+}
+
+.faith-link:hover .faith-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+/* ========================================
+   ADMIN
+======================================== */
+
+.admin-link {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.folder-scene.open .admin-link {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ========================================
+   ADMIN IMAGE
+======================================== */
+
+.admin-image {
+  display: block;
+
+  width: 200px;
+  height: auto;
+
+  transform: rotate(2deg);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.25s ease;
+}
+
+.admin-image:hover {
+  transform: rotate(1deg) translateY(-8px) scale(1.03);
+
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.3));
+}
+/* ========================================
+   ADMIN LABEL
+======================================== */
+
+.admin-label {
+  position: absolute;
+
+  left: 300px;
+  top: 50%;
+
+  display: flex;
+  align-items: center;
+
+  white-space: nowrap;
+
+  font-size: 24px;
+  font-weight: bold;
+  color: #FFFFF0;
+
+  opacity: 0;
+
+  transform: translateX(-10px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.admin-label::before {
+  content: "";
+
+  width: 80px;
+  height: 2px;
+
+  background: #FFFFF0;
+
+  margin-right: 12px;
+}
+
+.admin-link:hover .admin-label {
+  opacity: 1;
+  transform: translateX(0);
 }
