@@ -25,29 +25,39 @@ export default function Home() {
         onClick={() => setIsOpen(true)}
       >
 
-        {/* CLOSED FOLDER */}
+        {/* ========================================
+            CLOSED FOLDER
+        ======================================== */}
+
         <img
           src="/folder-closed.png"
           alt="Closed MyCave folder"
           className="folder-image closed-folder"
         />
 
-        {/* OPEN FOLDER */}
+
+        {/* ========================================
+            OPEN FOLDER
+        ======================================== */}
+
         <img
           src="/folder-open.png"
           alt="Open MyCave folder"
           className="folder-image open-folder"
         />
 
+
         {/* ========================================
             PINNED ITEMS
         ======================================== */}
+
 
         {/* ========================================
             MUSIC
         ======================================== */}
 
         <Link href="/music" className="music-link">
+
           <img
             src="/music.png"
             alt="Music"
@@ -57,6 +67,7 @@ export default function Home() {
           <span className="music-label">
             Music
           </span>
+
         </Link>
 
 
@@ -65,6 +76,7 @@ export default function Home() {
         ======================================== */}
 
         <Link href="/drawing" className="drawing-link">
+
           <img
             src="/drawing.png"
             alt="Drawing"
@@ -74,6 +86,7 @@ export default function Home() {
           <span className="drawing-label">
             Drawing
           </span>
+
         </Link>
 
 
@@ -82,6 +95,7 @@ export default function Home() {
         ======================================== */}
 
         <Link href="/workout" className="workout-link">
+
           <img
             src="/workout.png"
             alt="Workout"
@@ -91,59 +105,67 @@ export default function Home() {
           <span className="workout-label">
             Workout
           </span>
+
         </Link>
 
-{/* ========================================
-    CASH
-======================================== */}
 
-<div className="cash-link">
+        {/* ========================================
+            CASH
+        ======================================== */}
 
-  <img
-    src="/cash.png"
-    alt="Cash"
-    className="cash-image"
-  />
+        <Link href="/cash" className="cash-link">
 
-  <span className="cash-label">
-    Cash
-  </span>
+          <img
+            src="/cash.png"
+            alt="Cash"
+            className="cash-image"
+          />
 
-</div>
-{/* ========================================
-    FAITH
-======================================== */}
+          <span className="cash-label">
+            Cash
+          </span>
 
-<div className="faith-link">
+        </Link>
 
-  <img
-    src="/faith.png"
-    alt="Faith"
-    className="faith-image"
-  />
 
-  <span className="faith-label">
-    Faith
-  </span>
+        {/* ========================================
+            FAITH
+        ======================================== */}
 
-</div>
-{/* ========================================
-    ADMIN
-======================================== */}
+        <div className="faith-link">
 
-<div className="admin-link">
+          <img
+            src="/faith.png"
+            alt="Faith"
+            className="faith-image"
+          />
 
-  <img
-    src="/admin.png"
-    alt="Admin"
-    className="admin-image"
-  />
+          <span className="faith-label">
+            Faith
+          </span>
 
-  <span className="admin-label">
-    Admin
-  </span>
+        </div>
 
-</div>
+
+        {/* ========================================
+            ADMIN
+        ======================================== */}
+
+        <div className="admin-link">
+
+          <img
+            src="/admin.png"
+            alt="Admin"
+            className="admin-image"
+          />
+
+          <span className="admin-label">
+            Admin
+          </span>
+
+        </div>
+
+
       </div>
 
     </main>

@@ -1,0 +1,414 @@
+/* ========================================
+   DRAWING — STREET / PUNK STYLE
+======================================== */
+
+.drawing-page {
+  min-height: 100vh;
+  padding: 45px 7%;
+
+  background: #181818;
+  color: #f2ead7;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.drawing-header {
+  max-width: 1100px;
+  margin: 0 auto 45px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 30px;
+}
+
+.drawing-small-title {
+  margin: 0 0 10px;
+
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+
+  color: #d7d0c0;
+}
+
+.drawing-header h1 {
+  margin: 0;
+
+  font-size: clamp(55px, 8vw, 100px);
+  line-height: 0.8;
+
+  font-weight: 900;
+  letter-spacing: -5px;
+
+  text-transform: uppercase;
+
+  transform: rotate(-2deg);
+}
+
+.drawing-subtitle {
+  margin: 22px 0 0;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  color: #aaa396;
+}
+
+
+/* ========================================
+   BACK BUTTON
+======================================== */
+
+.drawing-back-button {
+  padding: 10px 18px;
+
+  border: 2px solid #f2ead7;
+
+  color: #f2ead7;
+  background: transparent;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+
+  transform: rotate(2deg);
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.drawing-back-button:hover {
+  background: #f2ead7;
+  color: #181818;
+
+  transform: rotate(-2deg);
+}
+
+
+/* ========================================
+   GENERAL CARD
+======================================== */
+
+.drawing-card {
+  position: relative;
+
+  max-width: 1100px;
+  margin: 0 auto 30px;
+
+  padding: 30px;
+
+  background: #242424;
+
+  border: 2px solid #f2ead7;
+
+  box-shadow:
+    7px 7px 0 #000;
+
+  transform: rotate(-0.5deg);
+}
+
+.drawing-card:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+
+
+/* ========================================
+   CARD HEADING
+======================================== */
+
+.drawing-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 20px;
+}
+
+.drawing-section-label {
+  margin: 0 0 8px;
+
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 4px;
+
+  color: #aaa396;
+}
+
+.drawing-card h2 {
+  margin: 0;
+
+  font-size: 30px;
+  font-weight: 900;
+
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+
+/* ========================================
+   STATUS
+======================================== */
+
+.drawing-status {
+  padding: 6px 12px;
+
+  border: 2px solid #f2ead7;
+
+  font-size: 11px;
+  font-weight: 900;
+
+  text-transform: uppercase;
+
+  transform: rotate(3deg);
+}
+
+
+/* ========================================
+   PROJECT INFORMATION
+======================================== */
+
+.drawing-project-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+
+  margin-top: 30px;
+}
+
+.drawing-info-box {
+  padding: 18px;
+
+  background: #151515;
+
+  border: 1px dashed #aaa396;
+}
+
+.drawing-info-box span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+
+  color: #aaa396;
+}
+
+.drawing-info-box strong {
+  font-size: 17px;
+}
+
+
+/* ========================================
+   MAIN BUTTON
+======================================== */
+
+.drawing-button {
+  margin-top: 25px;
+
+  padding: 14px 25px;
+
+  border: 3px solid #f2ead7;
+
+  background: #f2ead7;
+  color: #181818;
+
+  font-size: 13px;
+  font-weight: 900;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  box-shadow: 5px 5px 0 #000;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.drawing-button:hover {
+  transform: translate(4px, 4px);
+
+  box-shadow: 1px 1px 0 #000;
+}
+
+
+/* ========================================
+   DRAWING GRID
+======================================== */
+
+.drawing-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+
+  gap: 30px;
+}
+
+
+/* ========================================
+   BIG NUMBERS
+======================================== */
+
+.drawing-big-number {
+  margin-top: 20px;
+
+  font-size: 65px;
+  line-height: 1;
+
+  font-weight: 900;
+
+  letter-spacing: -4px;
+}
+
+.drawing-big-number span {
+  font-size: 16px;
+
+  letter-spacing: 0;
+
+  color: #aaa396;
+}
+
+
+/* ========================================
+   PROGRESS BAR
+======================================== */
+
+.drawing-progress-bar {
+  width: 100%;
+  height: 14px;
+
+  margin-top: 20px;
+
+  background: #111;
+
+  border: 2px solid #aaa396;
+}
+
+.drawing-progress-fill {
+  width: 65%;
+  height: 100%;
+
+  background: #f2ead7;
+}
+
+.drawing-muted-text {
+  margin: 14px 0 0;
+
+  font-size: 13px;
+
+  color: #aaa396;
+}
+
+
+/* ========================================
+   HISTORY
+======================================== */
+
+.drawing-text-button {
+  padding: 6px 10px;
+
+  border: 2px solid #aaa396;
+
+  background: transparent;
+  color: #f2ead7;
+
+  font-size: 11px;
+  font-weight: bold;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.drawing-text-button:hover {
+  background: #f2ead7;
+  color: #181818;
+}
+
+.drawing-history {
+  margin-top: 20px;
+}
+
+.drawing-history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 5px;
+
+  border-bottom: 1px dashed #777;
+}
+
+.drawing-history-row:last-child {
+  border-bottom: none;
+}
+
+.drawing-history-row div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.drawing-history-row strong {
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.drawing-history-row span {
+  font-size: 11px;
+  color: #888;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  .drawing-page {
+    padding: 30px 20px;
+  }
+
+  .drawing-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .drawing-header h1 {
+    font-size: 60px;
+  }
+
+  .drawing-project-info {
+    grid-template-columns: 1fr;
+  }
+
+  .drawing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .drawing-card-heading {
+    flex-direction: column;
+  }
+
+}

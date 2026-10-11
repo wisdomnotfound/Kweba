@@ -1,0 +1,389 @@
+/* ========================================
+   CASH — STREET / MONEY STYLE
+======================================== */
+
+.cash-page {
+  min-height: 100vh;
+  padding: 45px 7%;
+
+  background: #171717;
+  color: #eee5d2;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.cash-header {
+  max-width: 1100px;
+  margin: 0 auto 45px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 30px;
+}
+
+.cash-small-title {
+  margin: 0 0 10px;
+
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 4px;
+
+  color: #aaa396;
+}
+
+.cash-header h1 {
+  margin: 0;
+
+  font-size: clamp(60px, 9vw, 105px);
+  line-height: 0.8;
+
+  font-weight: 900;
+  letter-spacing: -6px;
+
+  text-transform: uppercase;
+
+  transform: rotate(1deg);
+}
+
+.cash-subtitle {
+  margin: 22px 0 0;
+
+  font-size: 16px;
+  font-weight: bold;
+
+  color: #aaa396;
+}
+
+
+/* ========================================
+   BACK BUTTON
+======================================== */
+
+.cash-back-button {
+  padding: 10px 18px;
+
+  border: 2px solid #eee5d2;
+
+  color: #eee5d2;
+  background: transparent;
+
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  text-transform: uppercase;
+
+  transform: rotate(-2deg);
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.cash-back-button:hover {
+  background: #eee5d2;
+  color: #171717;
+}
+
+
+/* ========================================
+   GENERAL CARD
+======================================== */
+
+.cash-card {
+  position: relative;
+
+  max-width: 1100px;
+  margin: 0 auto 30px;
+
+  padding: 30px;
+
+  background: #242424;
+
+  border: 2px solid #eee5d2;
+
+  box-shadow: 7px 7px 0 #000;
+
+  transform: rotate(-0.4deg);
+}
+
+
+/* ========================================
+   CARD HEADING
+======================================== */
+
+.cash-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+
+  gap: 20px;
+}
+
+.cash-section-label {
+  margin: 0 0 8px;
+
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 4px;
+
+  color: #aaa396;
+}
+
+.cash-card h2 {
+  margin: 0;
+
+  font-size: 30px;
+  font-weight: 900;
+
+  text-transform: uppercase;
+}
+
+
+/* ========================================
+   BALANCE
+======================================== */
+
+.cash-balance-card {
+  transform: rotate(0.5deg);
+}
+
+.cash-balance-card h2 {
+  margin-top: 10px;
+
+  font-size: clamp(45px, 7vw, 80px);
+
+  letter-spacing: -4px;
+}
+
+.cash-status {
+  padding: 6px 12px;
+
+  border: 2px solid #eee5d2;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  transform: rotate(3deg);
+}
+
+.cash-balance-details {
+  display: flex;
+  gap: 50px;
+
+  margin-top: 25px;
+}
+
+.cash-balance-details div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.cash-balance-details span {
+  font-size: 11px;
+  color: #aaa396;
+}
+
+.cash-balance-details strong {
+  font-size: 18px;
+}
+
+
+/* ========================================
+   CASH GRID
+======================================== */
+
+.cash-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 30px;
+}
+
+
+/* ========================================
+   BIG NUMBERS
+======================================== */
+
+.cash-big-number {
+  margin-top: 25px;
+
+  font-size: 48px;
+  font-weight: 900;
+
+  letter-spacing: -3px;
+}
+
+.cash-muted-text {
+  margin: 12px 0 0;
+
+  font-size: 13px;
+
+  color: #888;
+}
+
+
+/* ========================================
+   QUICK ACTIONS
+======================================== */
+
+.cash-actions {
+  display: flex;
+  gap: 15px;
+
+  margin-top: 25px;
+}
+
+.cash-action-button {
+  padding: 14px 22px;
+
+  border: 3px solid #eee5d2;
+
+  background: #eee5d2;
+  color: #171717;
+
+  font-size: 12px;
+  font-weight: 900;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+
+  box-shadow: 5px 5px 0 #000;
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cash-action-button:hover {
+  transform: translate(4px, 4px);
+
+  box-shadow: 1px 1px 0 #000;
+}
+
+
+/* ========================================
+   HISTORY
+======================================== */
+
+.cash-text-button {
+  padding: 6px 10px;
+
+  border: 2px solid #aaa396;
+
+  background: transparent;
+  color: #eee5d2;
+
+  font-size: 10px;
+  font-weight: bold;
+
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.cash-text-button:hover {
+  background: #eee5d2;
+  color: #171717;
+}
+
+.cash-history {
+  margin-top: 20px;
+}
+
+.cash-history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 5px;
+
+  border-bottom: 1px dashed #666;
+}
+
+.cash-history-row:last-child {
+  border-bottom: none;
+}
+
+.cash-history-row div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.cash-history-row strong {
+  font-size: 15px;
+  text-transform: uppercase;
+}
+
+.cash-history-row span {
+  font-size: 11px;
+  color: #777;
+}
+
+
+/* ========================================
+   MONEY COLORS
+======================================== */
+
+.cash-income {
+  color: #a9c98b;
+}
+
+.cash-expense {
+  color: #d28b7d;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  .cash-page {
+    padding: 30px 20px;
+  }
+
+  .cash-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cash-header h1 {
+    font-size: 65px;
+  }
+
+  .cash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cash-balance-details {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .cash-actions {
+    flex-direction: column;
+  }
+
+  .cash-card-heading {
+    flex-direction: column;
+  }
+
+}

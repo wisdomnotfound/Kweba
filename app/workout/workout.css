@@ -1,0 +1,373 @@
+/* ========================================
+   WORKOUT PAGE
+======================================== */
+
+.workout-page {
+  min-height: 100vh;
+  padding: 50px 8%;
+  background: #FFFFF0;
+  color: #3b2a20;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.workout-header {
+  max-width: 1100px;
+  margin: 0 auto 40px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+}
+
+.workout-small-title {
+  margin: 0 0 8px;
+
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #806b5c;
+}
+
+.workout-header h1 {
+  margin: 0;
+
+  font-size: 48px;
+  line-height: 1;
+}
+
+.workout-subtitle {
+  margin: 12px 0 0;
+
+  font-size: 18px;
+  color: #806b5c;
+}
+
+
+/* ========================================
+   BACK BUTTON
+======================================== */
+
+.back-button {
+  padding: 10px 18px;
+
+  border: 1px solid #c5b8a9;
+  border-radius: 6px;
+
+  color: #3b2a20;
+  text-decoration: none;
+
+  background: #fffdf5;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.back-button:hover {
+  background: #f1eadb;
+  transform: translateY(-2px);
+}
+
+
+/* ========================================
+   GENERAL CARD
+======================================== */
+
+.workout-card {
+  max-width: 1100px;
+  margin: 0 auto 25px;
+
+  padding: 30px;
+
+  background: #fffdf5;
+
+  border: 1px solid #d8cdbd;
+  border-radius: 8px;
+
+  box-shadow: 0 5px 15px rgba(59, 42, 32, 0.08);
+}
+
+
+/* ========================================
+   CARD HEADING
+======================================== */
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.section-label {
+  margin: 0 0 8px;
+
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+
+  color: #8a7665;
+}
+
+.workout-card h2 {
+  margin: 0;
+
+  font-size: 25px;
+}
+
+
+/* ========================================
+   STATUS
+======================================== */
+
+.status-badge {
+  padding: 7px 13px;
+
+  border-radius: 20px;
+
+  background: #eee7d9;
+
+  font-size: 13px;
+  font-weight: bold;
+
+  color: #665548;
+}
+
+
+/* ========================================
+   TODAY'S WORKOUT INFO
+======================================== */
+
+.workout-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 15px;
+
+  margin-top: 28px;
+}
+
+.info-box {
+  padding: 18px;
+
+  background: #f5efe3;
+
+  border: 1px solid #e2d7c6;
+  border-radius: 6px;
+}
+
+.info-box span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 13px;
+  color: #8a7665;
+}
+
+.info-box strong {
+  font-size: 18px;
+}
+
+
+/* ========================================
+   START BUTTON
+======================================== */
+
+.start-button {
+  margin-top: 25px;
+
+  padding: 13px 25px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #3b2a20;
+  color: #FFFFF0;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 12px rgba(59, 42, 32, 0.2);
+}
+
+
+/* ========================================
+   DASHBOARD GRID
+======================================== */
+
+.dashboard-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+
+  gap: 25px;
+}
+
+
+/* ========================================
+   WEEKLY PROGRESS
+======================================== */
+
+.progress-number {
+  margin-top: 25px;
+
+  font-size: 42px;
+  font-weight: bold;
+}
+
+.progress-number span {
+  font-size: 17px;
+  font-weight: normal;
+
+  color: #8a7665;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+
+  margin-top: 18px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #e5dccd;
+}
+
+.progress-fill {
+  width: 60%;
+  height: 100%;
+
+  border-radius: 10px;
+
+  background: #806b5c;
+}
+
+.progress-text {
+  margin: 14px 0 0;
+
+  font-size: 14px;
+  color: #806b5c;
+}
+
+
+/* ========================================
+   STREAK
+======================================== */
+
+.streak-number {
+  margin-top: 18px;
+
+  font-size: 60px;
+  font-weight: bold;
+}
+
+.streak-text {
+  margin: 0;
+
+  color: #806b5c;
+}
+
+
+/* ========================================
+   HISTORY
+======================================== */
+
+.text-button {
+  border: none;
+
+  background: none;
+
+  color: #806b5c;
+
+  font-size: 14px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+.workout-history {
+  margin-top: 20px;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 17px 0;
+
+  border-bottom: 1px solid #e1d7c8;
+}
+
+.history-row:last-child {
+  border-bottom: none;
+}
+
+.history-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.history-row span {
+  font-size: 13px;
+  color: #8a7665;
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  .workout-page {
+    padding: 30px 20px;
+  }
+
+  .workout-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .workout-header h1 {
+    font-size: 38px;
+  }
+
+  .workout-info {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-heading {
+    flex-direction: column;
+  }
+
+}
